@@ -34,7 +34,7 @@ Before modifying code on any multi-file, interface, or behavioral change (for sm
 - **Design testable boundaries**: Structure interfaces so behavior can be verified from the outside without invasive mocks. Wrap external or non-deterministic seams (such as system clock/time, device drivers, or external I/O) behind thin, injectable boundaries.
 - **Eliminate clutter as you go**:
   - Delete obsolete or dead code, stale comments, and outdated docs superseded by your change.
-  - Do not delete pre-existing unused code without approval; list it as a proposal.
+  - Do not delete pre-existing unused code without approval; list it as a proposal. Read `references/leftover-cleanup.md` first.
   - Keep concept names consistent across code, APIs, schemas, and docs.
   - Consolidate duplicated domain logic into a single source of truth instead of copy-pasting.
 
