@@ -1,0 +1,44 @@
+name: Release Skills
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Package skills into zip archives
+        run: |
+          mkdir -p dist
+          found=0
+          for dir in */; do
+            skill="${dir%/}"
+            if [ -f "${skill}/SKILL.md" ]; then
+              echo "Packaging ${skill}..."
+              zip -r "dist/${skill}.zip" "${skill}" -x "*.DS_Store" "*__MACOSX*"
+              found=$((found + 1))
+            fi
+          done
+
+          if [ "$found" -eq 0 ]; then
+            echo "Error: No skill directories containing SKILL.md were found."
+            exit 1
+          fi
+
+          ls -lh dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.zip \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
