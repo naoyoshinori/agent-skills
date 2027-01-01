@@ -1,6 +1,6 @@
 ---
 name: engineering-discipline
-description: Apply a consistent, behavior-focused engineering workflow across planning, implementation, code review, and verification: think through the clean target design before editing, separate direct answers from proposals, reject hacky code and band-aid patches (ad-hoc workarounds, redundant fallback branches), design testable boundaries, clean up obsolete, dead, or duplicated code, and report verified vs. unverified items honestly. Use when implementing features, refactoring, fixing bugs, changing architecture/APIs/schemas, or reviewing code for hacky patches or maintainability. Do NOT use for 1-line typo fixes, minor config tweaks, read-only code explanations, or throwaway scratch scripts.
+description: "Apply a consistent, behavior-focused engineering workflow across planning, implementation, code review, and verification: think through the clean target design before editing, separate direct answers from proposals, reject hacky code and band-aid patches (ad-hoc workarounds, redundant fallback branches), design testable boundaries, clean up obsolete, dead, or duplicated code, and report verified vs. unverified items honestly. Use when implementing features, refactoring, fixing bugs, changing architecture/APIs/schemas, or reviewing code for hacky patches or maintainability. Do NOT use for 1-line typo fixes, minor config tweaks, read-only code explanations, or throwaway scratch scripts."
 ---
 # Engineering Discipline
 
